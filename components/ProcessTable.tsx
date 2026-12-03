@@ -66,7 +66,7 @@ export default function ProcessTable({
             onClick={onGenerateRandom}
             className={headerButtonClass}
           >
-            🎲 {t("generateRandom")}
+            {t("generateRandom")}
           </button>
           <button
             type="button"
@@ -74,7 +74,7 @@ export default function ProcessTable({
             disabled={processes.length === 0}
             className={headerButtonClass}
           >
-            🧹 {t("clearAll")}
+            {t("clearAll")}
           </button>
         </div>
       </div>

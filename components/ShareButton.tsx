@@ -42,7 +42,7 @@ export default function ShareButton(props: ShareButtonProps) {
       aria-label={t("shareAria")}
       className="btn-base btn-ghost px-3 py-2 text-xs"
     >
-      {copied ? `✓ ${t("copied")}` : `🔗 ${t("share")}`}
+      {copied ? `✓ ${t("copied")}` : t("share")}
     </button>
   );
 }

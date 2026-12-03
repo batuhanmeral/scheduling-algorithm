@@ -196,7 +196,7 @@ export default function Home() {
           role="alert"
           className="mt-6 animate-fade-in-up rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 backdrop-blur-xl dark:text-rose-300"
         >
-          ⚠️ {t(error.key)}
+          {t(error.key)}
           {error.processId !== undefined && ` P${error.processId}`}
         </div>
       )}

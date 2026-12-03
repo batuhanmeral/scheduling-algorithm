@@ -10,6 +10,25 @@ interface ExportButtonsProps {
 
 const buttonClass = "btn-base btn-ghost px-3 py-1.5 text-xs";
 
+function DownloadIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3.5 w-3.5"
+      aria-hidden
+    >
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+  );
+}
+
 export default function ExportButtons({ result }: ExportButtonsProps) {
   const { t } = useLanguage();
 
@@ -20,14 +39,16 @@ export default function ExportButtons({ result }: ExportButtonsProps) {
         onClick={() => downloadCsv(result)}
         className={buttonClass}
       >
-        ⬇ {t("exportCsv")}
+        <DownloadIcon />
+        {t("exportCsv")}
       </button>
       <button
         type="button"
         onClick={() => downloadGanttPng(result, t("idle"))}
         className={buttonClass}
       >
-        ⬇ {t("exportPng")}
+        <DownloadIcon />
+        {t("exportPng")}
       </button>
     </div>
   );

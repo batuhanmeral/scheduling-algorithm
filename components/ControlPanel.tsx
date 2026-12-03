@@ -86,7 +86,7 @@ export default function ControlPanel({
             disabled={!canCalculate}
             className="btn-base btn-ghost px-4 py-2 text-sm"
           >
-            📊 {t("compare")}
+            {t("compare")}
           </button>
         </div>
       </div>
