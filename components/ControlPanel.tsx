@@ -31,7 +31,7 @@ export default function ControlPanel({
   const { t } = useLanguage();
 
   return (
-    <section className="card card-primary">
+    <section className="card card-hover">
       <h2 className="section-title mb-4">
         {t("controlPanel")}
       </h2>
