@@ -21,7 +21,7 @@ export default function GanttChart({ segments }: GanttChartProps) {
 
   return (
     <div>
-      <h3 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-muted">
+      <h3 className="subsection-title mb-3">
         {t("ganttChart")}
       </h3>
       <div className="overflow-x-auto pb-1">

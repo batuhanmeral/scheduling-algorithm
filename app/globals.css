@@ -10,10 +10,13 @@
   --background: #f6f7f9;
   --foreground: #161616;
 
-  /* Yüzeyler: blueprint arka planının kartların arasından görünmesi için
-     yarı saydamdır; bu yüzden rgba olarak tanımlanır. */
-  --surface: rgb(255 255 255 / 0.72);
-  --surface-border: rgb(0 0 0 / 0.08);
+  /* Yüzeyler hafif saydamdır (rgba) ve düz zeminden kenarlık ve gölgeyle
+     ayrışır. */
+  --surface: rgb(255 255 255 / 0.86);
+  --surface-border: rgb(0 0 0 / 0.13);
+  /* Giriş alanları kart zemininden ayrışsın diye ayrı ve daha opak bir ton. */
+  --field-bg: #ffffff;
+  --field-border: rgb(0 0 0 / 0.18);
   --surface-strong: #1c1f26;
 
   /* İkincil metin. Yarı saydam zeminde okunurluk için bilinçli olarak
@@ -30,18 +33,18 @@
   --accent-foreground: #2a1710;
   --accent-text: #a84b2a;
 
-  --grid-line: rgb(0 0 0 / 0.045);
+  /* Gantt şemasındaki boşta (idle) dilimlerin tarama çizgileri. */
   --grid-line-major: rgb(0 0 0 / 0.075);
-  --grid-glow: rgb(217 119 87 / 0.16);
-  --grid-glow-soft: rgb(217 119 87 / 0.07);
 }
 
 .dark {
   --background: #0c0e13;
   --foreground: #e4e4e7;
 
-  --surface: rgb(255 255 255 / 0.04);
-  --surface-border: rgb(255 255 255 / 0.1);
+  --surface: rgb(22 25 32 / 0.82);
+  --surface-border: rgb(255 255 255 / 0.14);
+  --field-bg: rgb(255 255 255 / 0.06);
+  --field-border: rgb(255 255 255 / 0.18);
   --surface-strong: #15181f;
 
   --text-muted: #a1a1aa;
@@ -51,10 +54,7 @@
   --accent-foreground: #2a1710;
   --accent-text: #e08a6b;
 
-  --grid-line: rgb(255 255 255 / 0.035);
   --grid-line-major: rgb(255 255 255 / 0.06);
-  --grid-glow: rgb(217 119 87 / 0.2);
-  --grid-glow-soft: rgb(217 119 87 / 0.09);
 }
 
 @theme inline {
@@ -62,6 +62,8 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
+  --color-field-bg: var(--field-bg);
+  --color-field-border: var(--field-border);
   --color-surface-strong: var(--surface-strong);
   --color-muted: var(--text-muted);
   --color-accent: var(--accent);
@@ -109,17 +111,12 @@
   }
 }
 
-/*
- * Taban rengi <html> üzerindedir, <body> saydamdır: Backdrop bileşeni
- * body içinde z-index -10 ile durduğu için body'nin opak bir arka planı
- * olsaydı sahnenin tamamını gizlerdi.
- */
+/* Arka plan desensiz, tek renk bir zemindir. */
 html {
   background: var(--background);
 }
 
 body {
-  background: transparent;
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
@@ -134,10 +131,7 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-/*
- * Tüm bölüm kartlarının paylaştığı cam yüzey. Yarı saydamdır, böylece
- * arkadaki blueprint ızgarası kartların içinden süzülerek görünür.
- */
+/* Tüm bölüm kartlarının paylaştığı yüzey. */
 @utility card {
   border-radius: var(--radius-2xl);
   border: 1px solid var(--surface-border);
@@ -145,10 +139,72 @@ body {
   padding: calc(var(--spacing) * 5);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.25);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -16px rgb(0 0 0 / 0.35);
   transition:
     box-shadow 300ms,
     border-color 300ms;
+}
+
+/*
+ * Kontrol paneli gibi asıl etkileşim noktası olan kartlar: accent tonlu
+ * kenarlık ve üst kenardan gelen hafif accent ışığı ile diğer kartlardan
+ * ayrışır.
+ */
+@utility card-primary {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--surface-border));
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 45%
+  );
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 16px 40px -18px color-mix(in srgb, var(--accent) 55%, transparent);
+
+  /* card-hover ile birlikte kullanılmaz (onun %28'lik kenarlığı bunu
+     soldururdu); hover tepkisini kendisi verir. */
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--surface-border));
+  }
+}
+
+/*
+ * Bölüm başlıkları: soluk gri yerine ön plan renginde, solunda accent bir
+ * çubukla yazılır; böylece kartlar ilk bakışta adlarıyla ayırt edilir.
+ */
+@utility section-title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--foreground);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 3px;
+    height: 1em;
+    border-radius: 9999px;
+    background: var(--accent);
+  }
+}
+
+/* Kart içindeki alt başlıklar (Gantt, sonuç tablosu): çubuksuz, ama yine
+   ön plan renginde. */
+@utility subsection-title {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--foreground);
+  opacity: 0.85;
 }
 
 @utility card-hover {
@@ -159,54 +215,19 @@ body {
 }
 
 /*
- * Blueprint ızgarası. İki frekansta çizilir (32px ince + 128px kalın) ve
- * kenarlarda sert kesilmemesi için radyal bir maskeyle soluklaştırılır.
- */
-@utility blueprint-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    128px 128px,
-    128px 128px,
-    32px 32px,
-    32px 32px;
-  /* Işık sayfaya dağıldığı için maske de merkezlidir: ızgara ortada tam
-     yoğunlukta durup kenarlara doğru her yönde eşit söner. */
-  mask-image: radial-gradient(
-    ellipse 130% 120% at 50% 50%,
-    black 60%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 130% 120% at 50% 50%,
-    black 60%,
-    transparent 100%
-  );
-}
-
-/*
- * İstatistik kartları (AverageCards): her iki temada da koyu kalır ama
- * blueprint diline uyması için üzerine çok soluk bir ızgara işlenir.
+ * İstatistik kartları (AverageCards): her iki temada da koyu, desensiz ve
+ * nötrdür. Accent ışığı ve accent hover kenarlığı bilinçli olarak yoktur;
+ * turuncu yalnızca etkileşim noktalarında (kontrol paneli, birincil düğme)
+ * kalır.
  */
 @utility stat-card {
   border-radius: var(--radius-xl);
   border: 1px solid rgb(255 255 255 / 0.08);
   background-color: var(--surface-strong);
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 70% at 100% 0%, var(--grid-glow), transparent);
-  background-size:
-    24px 24px,
-    24px 24px,
-    100% 100%;
   box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.5);
 
   &:hover {
-    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    border-color: rgb(255 255 255 / 0.22);
   }
 }
 
@@ -263,8 +284,8 @@ body {
 }
 
 @utility btn-ghost {
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
   color: var(--foreground);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -277,8 +298,8 @@ body {
 
 @utility field {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
+  border: 1px solid var(--field-border);
+  background: var(--field-bg);
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   outline: none;
   transition: all 200ms;
@@ -287,25 +308,6 @@ body {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
   }
-}
-
-/* Köşelerden gelen yumuşak accent ışığı; ızgaraya derinlik katar. */
-@utility blueprint-glow {
-  /*
-   * Işık tek bir kenardan değil, sayfaya dağılmış dört yumuşak lekeden
-   * gelir. Yerleşim ve yarıçaplar bilinçli olarak asimetriktir: eşit
-   * aralıklı olsalardı desen tekrar eden bir ızgara gibi okunur ve
-   * arkadaki teknik ızgarayla yarışırdı.
-   */
-  background-image:
-    radial-gradient(ellipse 45% 38% at 12% 8%, var(--grid-glow), transparent 62%),
-    radial-gradient(ellipse 38% 32% at 88% 30%, var(--grid-glow), transparent 62%),
-    radial-gradient(
-      ellipse 52% 40% at 30% 78%,
-      var(--grid-glow-soft),
-      transparent 64%
-    ),
-    radial-gradient(ellipse 40% 34% at 75% 96%, var(--grid-glow), transparent 62%);
 }
 
 /* Erişilebilirlik: hareket azaltma tercihi olan kullanıcılarda animasyonları kapat */

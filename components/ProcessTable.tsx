@@ -57,7 +57,7 @@ export default function ProcessTable({
   return (
     <section className="card card-hover">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">
+        <h2 className="section-title">
           {t("processTable")}
         </h2>
         <div className="flex flex-wrap items-center gap-2">

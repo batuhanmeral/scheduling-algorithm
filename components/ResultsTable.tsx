@@ -20,7 +20,7 @@ export default function ResultsTable({
 
   return (
     <div>
-      <h3 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-muted">
+      <h3 className="subsection-title mb-3">
         {t("resultsTable")}
       </h3>
       <div className="overflow-x-auto">

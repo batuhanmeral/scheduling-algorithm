@@ -37,7 +37,7 @@ export default function SimulationResults({ result }: SimulationResultsProps) {
   return (
     <section className="animate-fade-in-up card card-hover">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">
+        <h2 className="section-title">
           {t("simulationResults")}
         </h2>
         <div className="flex flex-wrap items-center gap-2">

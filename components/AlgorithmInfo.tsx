@@ -18,8 +18,7 @@ export default function AlgorithmInfo({ algorithm }: AlgorithmInfoProps) {
       key={algorithm}
       className="animate-fade-in-up card card-hover"
     >
-      <h2 className="mb-2 flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-muted">
-        <span aria-hidden>💡</span>
+      <h2 className="section-title mb-2">
         {t("howItWorks")}
       </h2>
       {/* Tek uzun paragraf olduğu için bilinçli olarak Inter'de kalır. */}

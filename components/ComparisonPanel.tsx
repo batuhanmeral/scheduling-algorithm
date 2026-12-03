@@ -20,7 +20,7 @@ export default function ComparisonPanel({ results }: ComparisonPanelProps) {
 
   return (
     <section className="animate-fade-in-up card card-hover">
-      <h2 className="mb-5 font-display text-sm font-semibold uppercase tracking-wider text-muted">
+      <h2 className="section-title mb-5">
         {t("comparisonTitle")}
       </h2>
 

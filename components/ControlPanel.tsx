@@ -31,8 +31,8 @@ export default function ControlPanel({
   const { t } = useLanguage();
 
   return (
-    <section className="card card-hover">
-      <h2 className="mb-4 font-display text-sm font-semibold uppercase tracking-wider text-muted">
+    <section className="card card-primary">
+      <h2 className="section-title mb-4">
         {t("controlPanel")}
       </h2>
 
@@ -76,7 +76,7 @@ export default function ControlPanel({
             type="button"
             onClick={onCalculate}
             disabled={!canCalculate}
-            className="btn-base btn-primary px-4 py-2 text-sm"
+            className="btn-base btn-primary px-4 py-2.5 text-sm"
           >
             ▶ {t("calculate")}
           </button>
