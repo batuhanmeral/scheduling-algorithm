@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Only superseded pull request runs are cancelled; every master run completes.
+  # Only superseded pull request runs are cancelled; every main run completes.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

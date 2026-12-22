@@ -1,9 +1,9 @@
 name: Security
 
 on:
-  # Catch a secret pushed straight to master without waiting for the schedule.
+  # Catch a secret pushed straight to main without waiting for the schedule.
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
   # Weekly: new CVEs, rules and leak patterns apply to unchanged code.
   schedule:
@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Only superseded pull request runs are cancelled; every master run completes.
+  # Only superseded pull request runs are cancelled; every main run completes.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Scanners run from images pinned by digest; Dependabot cannot update them,
