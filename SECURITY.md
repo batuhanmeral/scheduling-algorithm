@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest commit on `master` (and the live site built from it) receives fixes.
+Only the latest commit on `main` (and the live site built from it) receives fixes.
 
 ## Reporting a vulnerability
 
@@ -14,7 +14,7 @@ Report privately through GitHub:
 Include the affected URL or commit, the steps to reproduce, and what you expected to
 happen. Remove real credentials and personal data from the report.
 
-You can expect an acknowledgement within 7 days. Confirmed issues are fixed on `master`
+You can expect an acknowledgement within 7 days. Confirmed issues are fixed on `main`
 and credited in the advisory unless you prefer otherwise.
 
 ## Scope
