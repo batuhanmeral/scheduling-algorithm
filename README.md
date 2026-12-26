@@ -74,9 +74,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 GitHub Actions runs on every pull request and on pushes to `main`:
 
 - **CI** (`.github/workflows/ci.yml`): `test` runs lint, typecheck, unit tests with coverage thresholds and a production build; `dependency-review` blocks pull requests that add dependencies with high or critical advisories.
-- **Security** (`.github/workflows/security.yml`): `scan` runs gitleaks over the full history, Semgrep (TypeScript, React, Next.js, GitHub Actions rules), zizmor and a Trivy scan of `package-lock.json`. It also runs weekly and on demand.
+- **Security** (`.github/workflows/security.yml`): `scan` runs gitleaks over the full history, Semgrep (TypeScript, React, Next.js, GitHub Actions rules), zizmor and a Trivy scan of `package-lock.json`. It also runs on demand.
 
-Actions are pinned to commit SHAs and scanner images to digests. Dependabot opens weekly grouped updates for npm packages and actions. The app sends a Content Security Policy and other security headers, defined in `next.config.ts` and covered by `next.config.test.ts`.
+Actions are pinned to commit SHAs and scanner images to digests. The app sends a Content Security Policy and other security headers, defined in `next.config.ts` and covered by `next.config.test.ts`.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 

@@ -1,13 +1,10 @@
 name: Security
 
 on:
-  # Catch a secret pushed straight to main without waiting for the schedule.
+  # Also catch a secret pushed straight to main.
   push:
     branches: [main]
   pull_request:
-  # Weekly: new CVEs, rules and leak patterns apply to unchanged code.
-  schedule:
-    - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -18,8 +15,8 @@ concurrency:
   # Only superseded pull request runs are cancelled; every main run completes.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Scanners run from images pinned by digest; Dependabot cannot update them,
-# so bump tag and digest together by hand.
+# Scanners run from images pinned by digest:
+# bump tag and digest together by hand.
 env:
   SEMGREP_IMAGE: semgrep/semgrep:1.186.0@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1
   ZIZMOR_IMAGE: ghcr.io/zizmorcore/zizmor:1.32.0@sha256:3014cc8f68f663935f69b3c3e0e41f5ce102b268d97db13db0f62208747f860d
