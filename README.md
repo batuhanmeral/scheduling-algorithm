@@ -1,100 +1,70 @@
 # Scheduling Algorithm Simulator
 
-> Interactive CPU scheduling algorithm simulator with Gantt charts and algorithm comparison.
+An interactive CPU scheduling simulator, in Turkish and English. Enter processes, run a scheduler and see the Gantt chart, the metrics of each process and the averages.
 
-Scheduling Algorithm Simulator is an interactive educational tool for visualizing CPU scheduling in operating systems. It supports Turkish and English. Enter processes and run a scheduler to see the Gantt chart, metrics for each process, and averages. Compare all ten algorithms side by side to see which one performs best.
+**[Open the live application](https://scheduling-algorithm-batuhanmeral.vercel.app)**
 
-**[View the live application here.](https://scheduling-algorithm-batuhanmeral.vercel.app)**
-
+![Control panel, algorithm explanation and editable process table](docs/image_1.png)
 
 ## Features
 
-- **Ten scheduling algorithms**. FCFS, SJF, SRTF, Round Robin, Priority (with and without preemption), Priority + Aging, Priority Round Robin, HRRN, and MLFQ.
-- **Editable process table**. Add, delete, and edit processes, generate a random set, or clear all at once.
-- **Gantt chart**. An animated timeline uses color to show CPU execution and idle periods.
-- **Results table**. Completion, turnaround, and waiting time per process, plus a totals row.
-- **Aggregate metrics**. Average turnaround time, average waiting time, throughput, and CPU utilization.
-- **Algorithm comparison**. Run all algorithms on the same input and highlight the best by average waiting time.
-- **Export**. Download results as CSV or the Gantt chart as PNG.
-- **Shareable links**. The current algorithm and process set are encoded into the URL; opening a shared link restores the inputs and runs the simulation automatically.
-- **Theme & language**. Light/dark mode and Turkish/English toggles, both persisted in `localStorage`.
-- **Algorithm explanations**. A "How It Works" card summarizes the selected algorithm in plain language.
+- Ten scheduling algorithms, each with a short explanation.
+- An editable process table, with a button that generates a random set.
+- An animated Gantt chart that shows CPU execution and idle periods.
+- Completion, turnaround and waiting time for each process, with averages, throughput and CPU utilization.
+- A comparison of all algorithms on the same input.
+- Export of the results as CSV and the Gantt chart as PNG.
+- Links that share the algorithm and the process set.
+- Light and dark mode.
+
+![Results table, aggregate metrics and algorithm comparison](docs/image_2.png)
 
 ## Algorithms
 
-| Algorithm | Preemptive | Notes |
+| Algorithm | Preemptive | How it picks the next process |
 | --- | --- | --- |
-| **FCFS** (First Come First Serve) | No | Runs processes in arrival order. |
-| **SJF** (Shortest Job First) | No | Picks the shortest available burst time next. |
-| **SRTF** (Shortest Remaining Time First) | Yes | Preemptive variant of SJF; reevaluates on every arrival. |
-| **RR** (Round Robin) | Yes | Cycles through processes using a configurable time quantum. |
-| **Priority** | No | Runs the available process with the highest priority (lower value = higher priority). |
-| **Priority (Preemptive)** | Yes | A process arriving with higher priority takes over the CPU immediately. |
-| **Priority + Aging** | Yes | Waiting processes gain one effective priority level every 5 time units, preventing starvation. |
-| **Priority Round Robin** | Yes | One queue per priority level; the queue with the highest priority is served with Round Robin. |
-| **HRRN** (Highest Response Ratio Next) | No | Picks the highest `(waiting + burst) / burst` ratio; solves SJF's starvation problem. |
-| **MLFQ** (Multilevel Feedback Queue) | Yes | Three queues: RR with quantum, RR with 2×quantum, then FCFS; jobs that exhaust their quantum are demoted. |
+| FCFS (First Come First Serve) | No | In arrival order. |
+| SJF (Shortest Job First) | No | The shortest burst time. |
+| SRTF (Shortest Remaining Time First) | Yes | The shortest remaining time, checked again on every arrival. |
+| Round Robin | Yes | In turns, each for one time quantum. |
+| Priority | No | The highest priority. |
+| Priority (Preemptive) | Yes | The highest priority; a new arrival can take over the CPU. |
+| Priority + Aging | Yes | The highest priority, which rises while a process waits. |
+| Priority Round Robin | Yes | Round Robin within the highest priority level. |
+| HRRN (Highest Response Ratio Next) | No | The highest `(waiting + burst) / burst` ratio. |
+| MLFQ (Multilevel Feedback Queue) | Yes | From three queues; long jobs move down to a lower queue. |
 
-Each process is defined by an **arrival time (AT)**, a **burst time (BT)**, and a **priority** (used by the Priority family of algorithms). The time quantum applies to Round Robin, Priority Round Robin, and MLFQ.
+A lower priority value means a higher priority.
 
-## Tech Stack
+## Tech stack
 
-- [Next.js 16.4](https://nextjs.org) (App Router) with React 19
-- [Tailwind CSS 4](https://tailwindcss.com)
-- TypeScript
-- [Vitest](https://vitest.dev) for unit tests
+| Category  | Technology                                                 |
+| --------- | ---------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router) and React 19 |
+| Language  | [TypeScript](https://www.typescriptlang.org)               |
+| Styling   | [Tailwind CSS 4](https://tailwindcss.com)                  |
+| Tests     | [Vitest](https://vitest.dev)                               |
+| Hosting   | [Vercel](https://vercel.com)                               |
 
-## Installation
+## Getting started
 
-Use [Node.js](https://nodejs.org) 24 (see `.nvmrc`); CI runs on the same version.
+Requires Node.js 24.
 
-Install dependencies and start the development server:
-
-```bash
+```sh
 npm install
-npm run dev
+npm run dev  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Tests and build
 
-## Development
-
-| Command | What it does |
-| --- | --- |
-| `npm test` | Run all unit tests once (Vitest, suited to CI) |
-| `npm test -- <file>` | Run a single test file |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with coverage and enforce thresholds |
-| `npm run lint` | Lint with ESLint (`eslint-config-next`) |
-| `npm run typecheck` | Check types with `tsc --noEmit` |
-| `npm run check` | Run lint, typecheck and tests with coverage |
-
-## CI and security
-
-GitHub Actions runs on every pull request and on pushes to `main`:
-
-- **CI** (`.github/workflows/ci.yml`): `test` runs lint, typecheck, unit tests with coverage thresholds and a production build; `dependency-review` blocks pull requests that add dependencies with high or critical advisories.
-- **Security** (`.github/workflows/security.yml`): `scan` runs gitleaks over the full history, Semgrep (TypeScript, React, Next.js, GitHub Actions rules), zizmor and a Trivy scan of `package-lock.json`. It also runs on demand.
-
-Actions are pinned to commit SHAs and scanner images to digests. The app sends a Content Security Policy and other security headers, defined in `next.config.ts` and covered by `next.config.test.ts`.
+```sh
+npm run check  # lint, type check and unit tests with coverage
+npm test       # unit tests only
+npm run build  # production build
+```
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="docs/image_1.png" alt="Scheduling Algorithm Simulator, control panel, algorithm explanation and editable process table" width="900" />
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/image_2.png" alt="Scheduling Algorithm Simulator, results table, aggregate metrics and algorithm comparison" width="900" />
-    </td>
-  </tr>
-</table>
-
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE)
