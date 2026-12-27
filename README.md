@@ -1,6 +1,6 @@
 # Scheduling Algorithm Simulator
 
-An interactive CPU scheduling simulator, in Turkish and English. Enter processes, run a scheduler and see the Gantt chart, the metrics of each process and the averages.
+Simulate CPU scheduling in your browser, in Turkish and English. Enter processes, run a scheduler and see the Gantt chart, the metrics of each process and the averages.
 
 **[Open the live application](https://scheduling-algorithm-batuhanmeral.vercel.app)**
 
